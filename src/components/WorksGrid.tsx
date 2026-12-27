@@ -173,7 +173,6 @@ export default function WorksGrid() {
         ref={viewer}
         className="wk__viewer"
         aria-label="Photo viewer"
-        data-lenis-prevent
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
         onKeyDown={(e) => {
           if (e.key === 'ArrowLeft') step(-1)

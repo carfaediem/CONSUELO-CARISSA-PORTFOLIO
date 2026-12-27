@@ -6,7 +6,7 @@ import Rail from '@/components/Rail'
 import CursorRing from '@/components/CursorRing'
 import AccessMenu from '@/components/AccessMenu'
 import { motionReduced } from '@/lib/a11y'
-import { useLenis, SCROLLER_ID } from '@/hooks/useLenis'
+import { SCROLLER_ID } from '@/lib/scroller'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 import { getPerfTier, watchFrameHealth, PERF_TIER_EVENT } from '@/lib/perf'
 
@@ -28,8 +28,6 @@ const HeroCanvas = lazy(() => import('@/components/HeroCanvasV2'))
  * scroll.
  */
 export default function App() {
-  useLenis()
-
   const { pathname } = useLocation()
     // Below the shell breakpoint the rail is gone: a bottom tab bar navigates,
   // the QuickMenu (theme + accessibility) floats top-right on every page but
@@ -43,6 +41,20 @@ export default function App() {
   useEffect(() => {
     panelRef.current?.scrollTo({ top: 0, behavior: 'auto' })
   }, [pathname])
+
+  // On desktop only the panel scrolls, so a wheel over the sidebar would do
+  // nothing. Pass it on, unless the sidebar has its own overflow to scroll.
+  useEffect(() => {
+    const onWheel = (e: WheelEvent) => {
+      const rail = (e.target as Element).closest?.('.rail')
+      if (!rail || e.ctrlKey) return
+      const inner = rail.querySelector('.rail__inner') ?? rail
+      if ([rail, inner].some((el) => el.scrollHeight > el.clientHeight + 1)) return
+      panelRef.current?.scrollBy({ top: e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY })
+    }
+    window.addEventListener('wheel', onWheel, { passive: true })
+    return () => window.removeEventListener('wheel', onWheel)
+  }, [])
 
   // From the first route change on, a page that mounts rises into place
   // (mobile-pass.css). Not on the first load: the intro owns that arrival.
