@@ -11,10 +11,7 @@ const DOES = [
   { verb: 'Stage', what: 'Scripts, direction and theater production', to: '/works?type=theater' },
 ]
 
-/**
- * Home: a direct introduction and four ways in. The headline carries an
- * editor's mark (a struck-out phrase and its correction).
- */
+/** Home: a direct introduction and four ways in. */
 export default function Home() {
   const phone = useIsPhone()
 
@@ -31,14 +28,12 @@ export default function Home() {
       )}
 
       <div className="hm__intro">
-        <p className="hm__eyebrow">
-          Hi, I’m {profile.firstName}. {profile.handle}.
-        </p>
         <h1 className="hm__title" id="home-title">
-          I write words people <del>scroll past</del> <ins>stop to read.</ins>
+          I make a living out of <em>creating.</em>
         </h1>
         <p className="hm__lede">
-          I edit like a journalist, plan like a producer, and keep your pages consistent and alive.
+          I’m {profile.firstName}, a writer and multimedia creative working across editorial, digital
+          content, and visual storytelling.
         </p>
         <div className="hm__actions">
           <Link className="hm__btn hm__btn--main" to="/works">

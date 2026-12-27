@@ -16,7 +16,6 @@
 .hm__id { display: flex; align-items: center; gap: 12px; padding-right: 56px; font-size: 13px; color: var(--muted); }
 .hm__id img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--orange); }
 .hm__id b { display: block; color: var(--navy); font-size: 15px; }
-.hm__eyebrow { margin: 0 0 16px; font-size: 14px; font-weight: 600; color: var(--orange-ink); }
 .hm__title {
   margin: 0;
   max-width: 15ch;
@@ -26,8 +25,7 @@
   line-height: 1.06;
   letter-spacing: -0.025em;
 }
-.hm__title del { color: var(--muted); font-weight: 400; text-decoration: line-through var(--orange-ink) 0.08em; }
-.hm__title ins { color: var(--orange-ink); font-style: italic; text-decoration: none; }
+.hm__title em { color: var(--orange-ink); font-style: italic; }
 .hm__lede { max-width: 50ch; margin: 20px 0 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
 .hm__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hm__btn {
