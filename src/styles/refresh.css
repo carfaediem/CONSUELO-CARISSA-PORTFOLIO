@@ -131,3 +131,6 @@
   .hm__does li a svg { grid-column: 2; grid-row: 1 / span 2; }
 }
 :root[data-reduce-motion] .wk__card:hover { transform: none; }
+
+/* ---------- Contact: no form, one column ---------- */
+.cgrid .cgrid__glass.cgrid__glass--solo { grid-template-columns: minmax(0, 1fr); }
