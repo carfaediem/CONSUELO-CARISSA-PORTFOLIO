@@ -23,11 +23,14 @@ export type Work = {
   href: string
   /** What the link opens, for the button label. */
   kind: 'Flipbook' | 'Google Drive'
+  /** Which filter chip on the Works page shows it. */
+  category: 'writing' | 'social'
 }
 
 export const WORKS: Work[] = [
   {
     tag: 'Newsletter',
+    category: 'writing',
     title: 'Newsletter — Design & Copy',
     body: 'Full newsletter design and copywriting sample.',
     href: 'https://heyzine.com/flip-book/afddc41d21.html',
@@ -35,6 +38,7 @@ export const WORKS: Work[] = [
   },
   {
     tag: 'Literature',
+    category: 'writing',
     title: 'Feature Article Samples',
     body: 'Light copy and writing on culture-forward topics — research, structure, collaborative edits.',
     href: 'https://heyzine.com/flip-book/10c2d83462.html',
@@ -42,6 +46,7 @@ export const WORKS: Work[] = [
   },
   {
     tag: 'Social',
+    category: 'social',
     title: 'Content Calendar',
     body: 'Content calendars and a timed post cadence built for consistent, on-brand messaging across a leading org.',
     href: 'https://drive.google.com/file/d/1tKHTNteDpXzPWGTSXsXbbVWZmCbRCEI1/view?usp=sharing',
@@ -49,6 +54,7 @@ export const WORKS: Work[] = [
   },
   {
     tag: 'Edits',
+    category: 'social',
     title: 'Publication Materials',
     body: 'Captions and promotional materials tailored to target audiences for ongoing campaigns.',
     href: 'https://drive.google.com/drive/folders/1qjGm7hAQcrtg0CTrZeDi7HNUtCcHo-vW?usp=sharing',
@@ -61,8 +67,6 @@ export const WORKS: Work[] = [
 /** The THEATER STUFF Drive folder: production stills plus a SCRIPTS folder. */
 export const THEATER_FOLDER =
   'https://drive.google.com/drive/folders/155BsQv8UuqiEyPAyGgptOuTAy3mtC7PD?usp=sharing'
-
-export const THEATER_COVER = asset('/theater/cover.webp')
 
 /** Production stills, copied from the Drive folder into public/theater/. */
 export const THEATER_STILLS: string[] = Array.from({ length: 13 }, (_, i) =>

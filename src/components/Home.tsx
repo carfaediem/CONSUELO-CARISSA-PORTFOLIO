@@ -1,88 +1,73 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from '@/components/slab'
 import { profile } from '@/data/profile'
-import ToolsMarquee from './ToolsMarquee'
-import HomeBento from './HomeBento'
-import { HomeProfile, HomeStats, HomeExplore } from './HomeMobile'
-import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 
+/** What I do, one line each. Every row opens the matching work. */
+const DOES = [
+  { verb: 'Write', what: 'Features, newsletters, web copy and captions', to: '/works?type=writing' },
+  { verb: 'Plan', what: 'Content calendars, campaigns and community', to: '/works?type=social' },
+  { verb: 'Edit', what: 'Proofreading, line edits and one consistent voice', to: '/services' },
+  { verb: 'Stage', what: 'Scripts, direction and theater production', to: '/works?type=theater' },
+]
+
 /**
- * Home. One viewport, three bands, no scroll:
- *
- *   head       the display line the intro writes, then the lede
- *   tools      "Tools I work with" beside the marquee, on its own plate
- *   showcase   the bento - one card per view, see HomeBento - on its own
- *
- * The grid is `auto auto 1fr` so the showcase absorbs the slack instead of
- * pushing the panel into a scrollbar. Every other view scrolls; this one is
- * laid out to the box.
- *
- * On a phone the page becomes an app screen: a profile header where the rail
- * used to be, the proof stats under the lede, and the bento replaced by a
- * snap row of tiles (HomeMobile). The CTA leaves the head - the tab bar's
- * Contact action carries it on every screen.
- *
- * `.home__title` is also the intro's landing target: IntroOverlay measures it
- * and flies its copy into this exact rect, so the line the visitor watched
- * being written is the line that stays on the page.
+ * Home: a direct introduction and four ways in. The headline carries an
+ * editor's mark (a struck-out phrase and its correction).
  */
 export default function Home() {
-  useScrollReveal()
   const phone = useIsPhone()
-  const { displayName, hero } = profile
 
   return (
-    <section className="home" aria-labelledby="home-title">
-      {phone && <HomeProfile />}
-
-      <div className="home__head">
-        {/* Canva's masthead rule: issue line left, dateline right. */}
-        <p className="home__masthead">
-          <span>{profile.masthead}</span>
-          <span>{profile.location}</span>
-        </p>
-        <div className="home__headline">
-          <h1 className="home__title" id="home-title">
-            <span className="home__line">
-              {displayName.line1} <em className="home__accent">{displayName.line2}</em>
-            </span>
-          </h1>
-
-          {!phone && (
-            <Link className="home__cta" to="/about">
-              Let’s get started
-              <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-            </Link>
-          )}
-        </div>
-
-        <p className="home__lede">{hero.body}</p>
-        {phone && <HomeStats />}
-      </div>
-
-      {/* Two plates, not one. The tools band and the bento are different
-          objects - a strip you read across and a grid you pick from - and one
-          shared sheet made the strip look like the bento's header. */}
-      <div className="home__glass home__glass--tools">
-        <div className="home__tools">
-          <div className="home__tools-head">
-            <span className="home__tools-eyebrow">Well-worn stamps</span>
-            <h2 className="home__tools-label">Tools I work with</h2>
-          </div>
-          <ToolsMarquee />
-        </div>
-      </div>
-
-      {phone ? (
-        <HomeExplore />
-      ) : (
-        <div className="home__glass home__glass--showcase">
-          <div className="home__showcase">
-            <HomeBento />
-          </div>
+    <section className="hm" aria-labelledby="home-title">
+      {phone && (
+        <div className="hm__id">
+          <img src={profile.avatarSrc} alt="" width={44} height={44} />
+          <span>
+            <b>{profile.name}</b>
+            {profile.location}
+          </span>
         </div>
       )}
+
+      <div className="hm__intro">
+        <p className="hm__eyebrow">
+          Hi, I’m {profile.firstName}. {profile.handle}.
+        </p>
+        <h1 className="hm__title" id="home-title">
+          I write words people <del>scroll past</del> <ins>stop to read.</ins>
+        </h1>
+        <p className="hm__lede">
+          I edit like a journalist, plan like a producer, and keep your pages consistent and alive.
+        </p>
+        <div className="hm__actions">
+          <Link className="hm__btn hm__btn--main" to="/works">
+            See my work
+            <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+          </Link>
+          <Link className="hm__btn" to="/contact">
+            Work with me
+          </Link>
+        </div>
+      </div>
+
+      <nav className="hm__does" aria-label="What I do">
+        <ul role="list">
+          {DOES.map((d) => (
+            <li key={d.verb}>
+              <Link to={d.to}>
+                <span className="hm__verb">{d.verb}</span>
+                <span className="hm__what">{d.what}</span>
+                <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="hm__more">
+          <Link to="/experience">Experience</Link>
+          <Link to="/about">About me</Link>
+        </p>
+      </nav>
     </section>
   )
 }

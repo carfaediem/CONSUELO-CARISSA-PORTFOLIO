@@ -3,7 +3,6 @@ import { Outlet, useLocation } from 'react-router-dom'
 import TabBar from '@/components/TabBar'
 import QuickMenu from '@/components/QuickMenu'
 import Rail from '@/components/Rail'
-import IntroOverlay from '@/components/IntroOverlay'
 import CursorRing from '@/components/CursorRing'
 import AccessMenu from '@/components/AccessMenu'
 import { motionReduced } from '@/lib/a11y'
@@ -32,7 +31,7 @@ export default function App() {
   useLenis()
 
   const { pathname } = useLocation()
-  const FIXED_ROUTES = ['/', '/contact']
+  const FIXED_ROUTES = ['/contact']
   const isFixed = FIXED_ROUTES.includes(pathname)
   // Below the shell breakpoint the rail is gone: a bottom tab bar navigates,
   // the QuickMenu (theme + accessibility) floats top-right on every page but
@@ -95,7 +94,6 @@ export default function App() {
 
   return (
     <>
-      <IntroOverlay />
       <CursorRing />
       <a href={`#${SCROLLER_ID}`} className="skip-link">Skip to main content</a>
       {shouldLoadCanvas && perfTier !== 'low' && (
@@ -103,7 +101,7 @@ export default function App() {
           <HeroCanvas />
         </Suspense>
       )}
-      {phone && pathname !== '/' && <QuickMenu className="qmenu--float" />}
+      {phone && <QuickMenu className="qmenu--float" />}
       <div className="shell">
         <Rail />
         <main
