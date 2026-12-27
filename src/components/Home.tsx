@@ -5,13 +5,14 @@ import { useIsPhone } from '@/hooks/useMediaQuery'
 
 /** What I do, one line each. Every row opens the matching work. */
 const DOES = [
+  { verb: 'Direct', what: 'Creative direction from concept to final output', to: '/experience' },
   { verb: 'Write', what: 'Features, newsletters, web copy and captions', to: '/works?type=writing' },
   { verb: 'Plan', what: 'Content calendars, campaigns and community', to: '/works?type=social' },
   { verb: 'Edit', what: 'Proofreading, line edits and one consistent voice', to: '/services' },
-  { verb: 'Stage', what: 'Scripts, direction and theater production', to: '/works?type=theater' },
+  { verb: 'Stage', what: 'Scripts and theater production', to: '/works?type=theater' },
 ]
 
-/** Home: a direct introduction and four ways in. */
+/** Home: a direct introduction and ways in. */
 export default function Home() {
   const phone = useIsPhone()
 
@@ -32,8 +33,8 @@ export default function Home() {
           I make a living out of <em>creating.</em>
         </h1>
         <p className="hm__lede">
-          I’m {profile.firstName}, a writer and multimedia creative working across editorial, digital
-          content, and visual storytelling.
+          I’m {profile.firstName}, a writer, editor, creative director, and multimedia creative working across editorial,
+          digital content, and visual storytelling.
         </p>
         <div className="hm__actions">
           <Link className="hm__btn hm__btn--main" to="/works">
