@@ -109,7 +109,7 @@
 .wk__note { margin: 6px 0 20px; font-size: 15px; color: var(--muted); }
 .wk__stills { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; padding: 0; }
 @media (max-width: 600px) { .wk__stills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.wk__stills button { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #2A211D; cursor: zoom-in; }
+.wk__stills button, .wk__shoot button { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #2A211D; cursor: zoom-in; }
 .wk__stills img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .wk__scripts { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 0 0 18px; padding: 0; }
 .wk__scripts a { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--navy); font-weight: 600; font-size: 14px; text-decoration: none; }
@@ -134,3 +134,9 @@
 
 /* ---------- Contact: no form, one column ---------- */
 .cgrid .cgrid__glass.cgrid__glass--solo { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Works: creative photoshoot (portrait frames) ---------- */
+.wk__theater + .wk__theater { margin-top: 56px; padding-top: 28px; border-top: 1.5px solid var(--navy); }
+.wk__shoot { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; }
+@media (max-width: 700px) { .wk__shoot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wk__shoot img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }

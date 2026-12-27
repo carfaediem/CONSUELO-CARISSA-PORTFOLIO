@@ -74,6 +74,20 @@ export const THEATER_STILLS: string[] = [14, 15, 16, ...Array.from({ length: 13 
   (n) => asset(`/theater/stage-${String(n).padStart(2, '0')}.jpg`),
 )
 
+/* ---------- Works: "Creative photoshoot" ---------- */
+
+export type Photo = { src: string; alt: string; width: number; height: number }
+
+export const PHOTOSHOOT: Photo[] = [
+  { src: asset('/photoshoot/shoot-01.jpg'), alt: 'Woman in a star halo and gold gown beneath a billowing veil and a painted sun', width: 1200, height: 1800 },
+  { src: asset('/photoshoot/shoot-02.jpg'), alt: 'Woman in a gold gown with a sheer cape, framed by a painted arch and sun', width: 1200, height: 1800 },
+  { src: asset('/photoshoot/shoot-03.jpg'), alt: 'Close portrait of a woman in a star and moon halo and gold gown', width: 1200, height: 1800 },
+  { src: asset('/photoshoot/shoot-04.jpg'), alt: 'Model in blue organza seated among painted rocks in an underwater set', width: 1200, height: 1800 },
+  { src: asset('/photoshoot/shoot-05.jpg'), alt: 'Model in blue holding a microphone, a sheer veil drifting across the face', width: 1200, height: 1800 },
+  { src: asset('/photoshoot/shoot-06.jpg'), alt: 'Woman in a white lace dress under hanging manuscript pages', width: 1202, height: 1800 },
+  { src: asset('/photoshoot/shoot-07.jpg'), alt: 'Woman in white lace writing with a quill, looking at the camera', width: 1202, height: 1800 },
+]
+
 export type Script = { title: string; href: string }
 
 /** The PDFs in THEATER STUFF / SCRIPTS, titles as the files name them. */

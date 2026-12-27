@@ -1,14 +1,20 @@
 import { useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, FilePdf, FolderOpen } from '@/components/slab'
-import { SCRIPTS, THEATER_FOLDER, THEATER_STILLS, WORKS } from '@/data/portfolio'
+import { PHOTOSHOOT, SCRIPTS, THEATER_FOLDER, THEATER_STILLS, WORKS } from '@/data/portfolio'
 
 const FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'writing', label: 'Writing' },
   { id: 'social', label: 'Social media' },
   { id: 'theater', label: 'Theater' },
+  { id: 'photoshoot', label: 'Photoshoot' },
 ] as const
+
+const STILL_VIEWS = THEATER_STILLS.map((src, i) => ({
+  src,
+  alt: `Production still ${i + 1} of ${THEATER_STILLS.length}`,
+}))
 
 /** Stills shown before "Show all". */
 const PREVIEW = 6
@@ -16,7 +22,7 @@ const PREVIEW = 6
 /**
  * Works. Filter chips (kept in the URL, so a filtered view can be shared),
  * compact cards for the written and social samples, then theater: stills that
- * open full size, and the scripts. Content lives in src/data/portfolio.ts.
+ * open full size and the scripts, then the creative photoshoot. Content lives in src/data/portfolio.ts.
  */
 export default function WorksGrid() {
   const [params, setParams] = useSearchParams()
@@ -26,14 +32,17 @@ export default function WorksGrid() {
 
   const [allStills, setAllStills] = useState(false)
   const stills = allStills ? THEATER_STILLS : THEATER_STILLS.slice(0, PREVIEW)
-  const [open, setOpen] = useState(0)
+  const shoot = type === 'all' || type === 'photoshoot'
+  // Which gallery the viewer is stepping through, and where it is in it.
+  const [view, setView] = useState({ list: STILL_VIEWS as { src: string; alt: string }[], i: 0 })
+  const current = view.list[view.i]
   const viewer = useRef<HTMLDialogElement>(null)
-  const show = (i: number) => {
-    setOpen(i)
+  const show = (list: { src: string; alt: string }[], i: number) => {
+    setView({ list, i })
     viewer.current?.showModal()
   }
   const step = (by: number) =>
-    setOpen((i) => (i + by + THEATER_STILLS.length) % THEATER_STILLS.length)
+    setView(({ list, i }) => ({ list, i: (i + by + list.length) % list.length }))
 
   return (
     <section className="wk" aria-labelledby="works-title">
@@ -88,7 +97,7 @@ export default function WorksGrid() {
           <ul className="wk__stills" role="list" aria-label="Production stills">
             {stills.map((src, i) => (
               <li key={src}>
-                <button type="button" onClick={() => show(i)}>
+                <button type="button" onClick={() => show(STILL_VIEWS, i)}>
                   <img
                     src={src}
                     alt={`Production still ${i + 1} of ${THEATER_STILLS.length}, view larger`}
@@ -126,10 +135,34 @@ export default function WorksGrid() {
         </section>
       )}
 
+      {shoot && (
+        <section className="wk__theater" aria-labelledby="shoot-title">
+          <h2 className="wk__sub" id="shoot-title">
+            Creative photoshoot
+          </h2>
+          <ul className="wk__shoot" role="list">
+            {PHOTOSHOOT.map((p, i) => (
+              <li key={p.src}>
+                <button type="button" onClick={() => show(PHOTOSHOOT, i)}>
+                  <img
+                    src={p.src}
+                    alt={`${p.alt}, view larger`}
+                    width={p.width}
+                    height={p.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <dialog
         ref={viewer}
         className="wk__viewer"
-        aria-label="Production still"
+        aria-label="Photo viewer"
         data-lenis-prevent
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
         onKeyDown={(e) => {
@@ -137,10 +170,10 @@ export default function WorksGrid() {
           if (e.key === 'ArrowRight') step(1)
         }}
       >
-        <img src={THEATER_STILLS[open]} alt={`Production still ${open + 1} of ${THEATER_STILLS.length}`} />
+        <img src={current.src} alt={current.alt} />
         <div className="wk__viewer-bar">
           <button type="button" onClick={() => step(-1)}>Previous</button>
-          <span aria-live="polite">{open + 1} / {THEATER_STILLS.length}</span>
+          <span aria-live="polite">{view.i + 1} / {view.list.length}</span>
           <button type="button" onClick={() => step(1)}>Next</button>
           <button type="button" onClick={() => viewer.current?.close()}>Close</button>
         </div>
