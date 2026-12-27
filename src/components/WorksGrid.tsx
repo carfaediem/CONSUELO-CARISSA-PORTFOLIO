@@ -37,6 +37,10 @@ export default function WorksGrid() {
   const [view, setView] = useState({ list: STILL_VIEWS as { src: string; alt: string }[], i: 0 })
   const current = view.list[view.i]
   const viewer = useRef<HTMLDialogElement>(null)
+  const strip = useRef<HTMLUListElement>(null)
+  // One swipe's worth: most of the visible row, so a frame carries over.
+  const slide = (by: number) =>
+    strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: 'smooth' })
   const show = (list: { src: string; alt: string }[], i: number) => {
     setView({ list, i })
     viewer.current?.showModal()
@@ -137,10 +141,16 @@ export default function WorksGrid() {
 
       {shoot && (
         <section className="wk__theater" aria-labelledby="shoot-title">
-          <h2 className="wk__sub" id="shoot-title">
-            Creative photoshoot
-          </h2>
-          <ul className="wk__shoot" role="list">
+          <div className="wk__row">
+            <h2 className="wk__sub" id="shoot-title">
+              Creative photoshoot
+            </h2>
+            <div className="wk__arrows">
+              <button type="button" onClick={() => slide(-1)} aria-label="Scroll photos left">←</button>
+              <button type="button" onClick={() => slide(1)} aria-label="Scroll photos right">→</button>
+            </div>
+          </div>
+          <ul className="wk__shoot" role="list" ref={strip}>
             {PHOTOSHOOT.map((p, i) => (
               <li key={p.src}>
                 <button type="button" onClick={() => show(PHOTOSHOOT, i)}>

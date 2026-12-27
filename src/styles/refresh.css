@@ -135,8 +135,12 @@
 /* ---------- Contact: no form, one column ---------- */
 .cgrid .cgrid__glass.cgrid__glass--solo { grid-template-columns: minmax(0, 1fr); }
 
-/* ---------- Works: creative photoshoot (portrait frames) ---------- */
+/* ---------- Works: creative photoshoot (a swipeable row) ---------- */
 .wk__theater + .wk__theater { margin-top: 56px; padding-top: 28px; border-top: 1.5px solid var(--navy); }
-.wk__shoot { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; }
-@media (max-width: 700px) { .wk__shoot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wk__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.wk__arrows { display: flex; gap: 8px; }
+.wk__arrows button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--navy); font-size: 18px; cursor: pointer; }
+.wk__shoot { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 28%, 320px); gap: 12px; margin: 20px 0 0; padding: 4px 4px 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; scrollbar-width: thin; }
+.wk__shoot li { scroll-snap-align: start; }
+@media (max-width: 700px) { .wk__shoot { grid-auto-columns: 74%; } }
 .wk__shoot img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
