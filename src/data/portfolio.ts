@@ -69,8 +69,9 @@ export const THEATER_FOLDER =
   'https://drive.google.com/drive/folders/155BsQv8UuqiEyPAyGgptOuTAy3mtC7PD?usp=sharing'
 
 /** Production stills, copied from the Drive folder into public/theater/. */
-export const THEATER_STILLS: string[] = Array.from({ length: 13 }, (_, i) =>
-  asset(`/theater/stage-${String(i + 1).padStart(2, '0')}.jpg`),
+/** The newest stills lead, so they show before "Show all". */
+export const THEATER_STILLS: string[] = [14, 15, 16, ...Array.from({ length: 13 }, (_, i) => i + 1)].map(
+  (n) => asset(`/theater/stage-${String(n).padStart(2, '0')}.jpg`),
 )
 
 export type Script = { title: string; href: string }
