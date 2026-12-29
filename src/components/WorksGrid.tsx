@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, FilePdf, FolderOpen } from '@/components/slab'
-import { ARTICLES, PHOTOSHOOT, SCRIPTS, THEATER_FOLDER, THEATER_STILLS, WORKS } from '@/data/portfolio'
+import { ARTICLES, PHOTOSHOOT, PUBLICATIONS, SCRIPTS, THEATER_FOLDER, THEATER_STILLS, WORKS } from '@/data/portfolio'
 
 const FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'writing', label: 'Writing' },
   { id: 'articles', label: 'Articles' },
   { id: 'social', label: 'Social media' },
+  { id: 'publications', label: 'Publications' },
   { id: 'theater', label: 'Theater' },
   { id: 'photoshoot', label: 'Photoshoot' },
 ] as const
@@ -135,6 +136,28 @@ export default function WorksGrid() {
         </section>
       )}
 
+      {(type === 'all' || type === 'publications') && (
+        <section className="wk__theater" aria-labelledby="pubs-title">
+          <h2 className="wk__sub" id="pubs-title">
+            Publication materials
+          </h2>
+          {PUBLICATIONS.map(({ group, items }) => (
+            <div key={group}>
+              <h3 className="wk__subsub">{group}</h3>
+              <ul className="wk__pubs" role="list">
+                {items.map((p, i) => (
+                  <li key={p.src}>
+                    <button type="button" onClick={() => show(items, i)}>
+                      <img src={p.src} alt={`${p.alt}, view larger`} width={p.width} height={p.height} loading="lazy" decoding="async" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )}
+
       {theater && (
         <section className="wk__theater" aria-labelledby="stage-title">
           <h2 className="wk__sub" id="stage-title">
@@ -194,6 +217,7 @@ export default function WorksGrid() {
               <button type="button" onClick={() => slide(1)} aria-label="Scroll photos right">→</button>
             </div>
           </div>
+          <p className="wk__note">Communiverse: Unveil Your Destiny. Creative director: Carissa Consuelo.</p>
           <ul className="wk__shoot" role="list" ref={strip}>
             {PHOTOSHOOT.map((p, i) => (
               <li key={p.src}>

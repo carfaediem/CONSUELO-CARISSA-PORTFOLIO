@@ -155,3 +155,9 @@
 .wk__mag { margin-bottom: 40px; }
 .wk__mag iframe { display: block; width: 100%; height: clamp(360px, 70vh, 680px); margin-bottom: 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--white); }
 @media (max-width: 700px) { .wk__mag iframe { height: 62vh; } }
+
+/* ---------- Works: publication materials (whole pieces, never cropped) ---------- */
+.wk__pubs { list-style: none; columns: 3 260px; column-gap: 12px; margin: 0; padding: 0; }
+.wk__pubs li { break-inside: avoid; margin-bottom: 12px; }
+.wk__pubs button { display: block; width: 100%; padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; background: transparent; cursor: zoom-in; }
+.wk__pubs img { display: block; width: 100%; height: auto; }

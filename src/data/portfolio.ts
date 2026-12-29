@@ -52,14 +52,6 @@ export const WORKS: Work[] = [
     href: 'https://drive.google.com/file/d/1tKHTNteDpXzPWGTSXsXbbVWZmCbRCEI1/view?usp=sharing',
     kind: 'Google Drive',
   },
-  {
-    tag: 'Edits',
-    category: 'social',
-    title: 'Publication Materials',
-    body: 'Captions and promotional materials tailored to target audiences for ongoing campaigns.',
-    href: 'https://drive.google.com/drive/folders/1qjGm7hAQcrtg0CTrZeDi7HNUtCcHo-vW?usp=sharing',
-    kind: 'Google Drive',
-  },
 ]
 
 /* ---------- Works: "All about theater" ---------- */
@@ -96,6 +88,27 @@ export const ARTICLES: { title: string; href: string }[] = [
   { title: 'The First Blank Page We Refuse To Write On', href: 'https://carfaediem.substack.com/p/the-first-blank-page-we-refuse-to?r=90yc34' },
   { title: 'Lord Please Ako Naman', href: 'https://carfaediem.substack.com/p/lord-please-ako-naman?r=90yc34' },
   { title: 'Loki Filipino Variant', href: 'https://carfaediem.substack.com/p/loki-filipino-variant?r=90yc34&utm_campaign=post&utm_medium=web' },
+]
+
+/* ---------- Works: "Publication materials" ---------- */
+
+export const PUBLICATIONS: { group: string; items: Photo[] }[] = [
+  {
+    group: 'Posters and campaigns',
+    items: [
+      { src: asset('/publications/communiverse.jpg'), alt: 'Communiverse: Unveil Your Destiny, tarpaulin with four tarot-style portraits', width: 2000, height: 1333 },
+      { src: asset('/publications/saan-na-naman.jpg'), alt: 'Saan na naman pupulutin ang Pinas?, musical play poster', width: 1499, height: 2000 },
+      { src: asset('/publications/year-end-2025.jpg'), alt: 'Tanghalang Dal\'wa-Singko year-end 2025 calendar-style poster', width: 2000, height: 2000 },
+    ],
+  },
+  {
+    group: 'Brand and editorial',
+    items: [
+      { src: asset('/publications/cafaye-brand-kit.jpg'), alt: 'ca.Faye café brand kit: logo, colour palette and typography', width: 1406, height: 1988 },
+      { src: asset('/publications/literary-moodboard.jpg'), alt: 'Literary arts magazine moodboard', width: 735, height: 522 },
+      { src: asset('/publications/about-her.jpg'), alt: 'About Her, a personal profile poster', width: 1200, height: 1800 },
+    ],
+  },
 ]
 
 export type Script = { title: string; href: string }
