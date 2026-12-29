@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, FilePdf, FolderOpen } from '@/components/slab'
-import { PHOTOSHOOT, SCRIPTS, THEATER_FOLDER, THEATER_STILLS, WORKS } from '@/data/portfolio'
+import { ARTICLES, PHOTOSHOOT, SCRIPTS, THEATER_FOLDER, THEATER_STILLS, WORKS } from '@/data/portfolio'
 
 const FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'writing', label: 'Writing' },
+  { id: 'articles', label: 'Articles' },
   { id: 'social', label: 'Social media' },
   { id: 'theater', label: 'Theater' },
   { id: 'photoshoot', label: 'Photoshoot' },
@@ -89,6 +90,26 @@ export default function WorksGrid() {
             </li>
           ))}
         </ul>
+      )}
+
+      {(type === 'all' || type === 'articles') && (
+        <section className="wk__theater" aria-labelledby="articles-title">
+          <h2 className="wk__sub" id="articles-title">
+            Articles
+          </h2>
+          <p className="wk__note">From my Substack.</p>
+          <ul className="wk__articles" role="list">
+            {ARTICLES.map((a) => (
+              <li key={a.href}>
+                <a href={a.href} target="_blank" rel="noopener noreferrer">
+                  <span>{a.title}</span>
+                  <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {theater && (
