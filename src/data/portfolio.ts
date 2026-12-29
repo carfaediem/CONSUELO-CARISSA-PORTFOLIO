@@ -93,9 +93,9 @@ export const PHOTOSHOOT: Photo[] = [
 export const ARTICLES: { title: string; href: string }[] = [
   { title: 'One Way Ticket', href: 'https://substack.com/@carfaediem/note/p-213600831?r=90yc34&utm_source=notes-share-action&utm_medium=web' },
   { title: 'Her Monster to Feed', href: 'https://substack.com/@carfaediem/note/p-213630298?r=90yc34&utm_source=notes-share-action&utm_medium=web' },
-  { title: 'The First Blank Page We Refuse To…', href: 'https://substack.com/@carfaediem/note/p-213662879?r=90yc34&utm_source=notes-share-action&utm_medium=web' },
+  { title: 'The First Blank Page We Refuse To Write On', href: 'https://substack.com/@carfaediem/note/p-213662879?r=90yc34&utm_source=notes-share-action&utm_medium=web' },
   { title: 'Lord Please Ako Naman', href: 'https://substack.com/@carfaediem/note/p-213669006?r=90yc34&utm_source=notes-share-action&utm_medium=web' },
-  { title: 'A note on Substack', href: 'https://substack.com/@carfaediem/note/c-333805855?r=90yc34&utm_source=notes-share-action&utm_medium=web' },
+  { title: 'Loki Filipino Variant', href: 'https://carfaediem.substack.com/p/loki-filipino-variant?r=90yc34&utm_campaign=post&utm_medium=web' },
 ]
 
 export type Script = { title: string; href: string }
