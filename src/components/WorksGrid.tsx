@@ -28,7 +28,9 @@ const PREVIEW = 6
 export default function WorksGrid() {
   const [params, setParams] = useSearchParams()
   const type = FILTERS.find((f) => f.id === params.get('type'))?.id ?? 'all'
-  const works = WORKS.filter((w) => type === 'all' || w.category === type)
+  // The newsletter is read right on this page, so it gets no card of its own.
+  const newsletter = WORKS.find((w) => w.tag === 'Newsletter')
+  const works = WORKS.filter((w) => w !== newsletter && (type === 'all' || w.category === type))
   const theater = type === 'all' || type === 'theater'
 
   const [allStills, setAllStills] = useState(false)
@@ -68,6 +70,27 @@ export default function WorksGrid() {
           ))}
         </div>
       </header>
+
+      {newsletter && (type === 'all' || type === 'writing') && (
+        <section className="wk__mag" aria-labelledby="mag-title">
+          <h2 className="wk__sub" id="mag-title">
+            {newsletter.title}
+          </h2>
+          <p className="wk__note">Flip through it right here.</p>
+          <iframe
+            src={newsletter.href}
+            title={`${newsletter.title}, interactive flipbook`}
+            loading="lazy"
+            allow="fullscreen; clipboard-write"
+            allowFullScreen
+          />
+          <a className="wk__folder" href={newsletter.href} target="_blank" rel="noopener noreferrer">
+            Open full screen
+            <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </section>
+      )}
 
       {works.length > 0 && (
         <ul className="wk__grid" role="list">

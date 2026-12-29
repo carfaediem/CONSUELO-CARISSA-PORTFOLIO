@@ -150,3 +150,8 @@
 .wk__articles li { border-bottom: 1px solid var(--line-strong); }
 .wk__articles a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 4px; color: var(--navy); font: 650 20px/1.3 var(--font-serif); text-decoration: none; }
 .wk__articles a:hover { color: var(--orange-ink); }
+
+/* ---------- Works: the newsletter flipbook, embedded ---------- */
+.wk__mag { margin-bottom: 40px; }
+.wk__mag iframe { display: block; width: 100%; height: clamp(360px, 70vh, 680px); margin-bottom: 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--white); }
+@media (max-width: 700px) { .wk__mag iframe { height: 62vh; } }
